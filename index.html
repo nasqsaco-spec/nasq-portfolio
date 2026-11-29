@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نسق | أعمالنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident craftsman, short Saudi-friendly Arabic, no filler
+   IDEA: the page is laid like a basket-weave parquet floor — blocks of three boards at right angles
+   PICTURE: the reel playing inside a phone, set on a field of the Nasq parquet mark
+   COLOUR and TYPE: brand black #111, off-white #F2F2F0, one orange #FF6B34; Alexandria for display, IBM Plex Sans Arabic for text
+   LAYOUT: hero (words + phone), services as weave tiles, works gallery scroller, how we work, contact band */
+:root{color-scheme:dark;--bg:#111111;--bg2:#181818;--line:#262626;--ink:#F2F2F0;--mute:#A7A6A2;--or:#FF6B34}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Alexandria',sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.weave{background-color:var(--bg);background-image:
+  repeating-linear-gradient(0deg,transparent 0 10px,#191919 10px 26px,transparent 26px 36px),
+  repeating-linear-gradient(90deg,transparent 0 10px,#191919 10px 26px,transparent 26px 36px);
+  background-size:108px 108px;background-position:0 0,54px 54px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(17,17,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:800 28px/1 'Alexandria',sans-serif}
+.brand small{display:block;font:500 11px/1 'Alexandria';letter-spacing:.3em;color:var(--mute);margin-top:4px}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--or);color:#111;font:700 16px 'Alexandria';text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #3a3a3a}
+.btn:focus-visible,.links a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{color:var(--or);font:600 17px 'Alexandria';margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.08}
+.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.tags li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px;background:var(--bg2)}
+.stage{position:relative;display:grid;place-items:center;padding:28px 0}
+.stage svg.mark{position:absolute;width:min(100%,460px);height:auto;opacity:.9}
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:9/16;border-radius:34px;padding:10px;background:#050505;box-shadow:0 0 0 1.5px #2e2e2e,0 40px 80px rgba(0,0,0,.6)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#111}
+.sound{position:absolute;bottom:22px;inset-inline-start:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,17,17,.75);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(30px,4vw,46px)}
+.head p{color:var(--mute);margin:8px 0 0;max-width:36em}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc article{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.svc svg{width:64px;height:64px}
+.svc h3{font-size:22px;font-weight:700}
+.svc p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.works{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.work{flex:0 0 clamp(240px,28vw,300px);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.work video,.work .soon{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#0c0c0c}
+.work .soon{display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.work .soon svg{width:88px;height:88px;margin:0 auto 14px;display:block;opacity:.5}
+.work div.cap{padding:16px 18px}
+.work h3{font-size:18px}
+.work span{color:var(--mute);font-size:14px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #3a3a3a;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{border-top:3px solid var(--line);padding-top:18px}
+.steps li:last-child{border-color:var(--or)}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.contact{background:var(--or);color:#111}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(32px,4.5vw,54px);font-weight:800}
+.contact p{margin:12px 0 0;font-size:18px}
+.cards{display:grid;gap:12px}
+.card{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#111;color:var(--ink);border-radius:16px;padding:16px 20px;text-decoration:none}
+.card small{color:var(--mute);display:block;font-size:13px}
+.card strong{font:700 20px 'Alexandria';direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.card em{font-style:normal;color:var(--or);font-weight:600;white-space:nowrap}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 466 466">
+    <g fill="#F2F2F0"><rect x="0" y="0" width="217" height="54"/><rect x="0" y="81" width="217" height="54"/><rect x="0" y="162" width="217" height="54"/>
+    <rect x="249" y="0" width="54" height="217"/><rect x="330" y="0" width="54" height="217"/><rect x="411" y="0" width="54" height="217"/>
+    <rect x="0" y="249" width="54" height="217"/><rect x="81" y="249" width="54" height="217"/><rect x="162" y="249" width="54" height="217"/></g>
+    <g fill="#FF6B34"><rect x="249" y="249" width="217" height="54"/><rect x="249" y="330" width="217" height="54"/><rect x="249" y="411" width="217" height="54"/></g>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="نسق — الرئيسية">
+      <svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>نَسَق</b><small>NASQ</small></span>
+    </a>
+    <div class="links"><a href="#services">خدماتنا</a><a href="#works">أعمالنا</a><a href="#how">طريقة العمل</a><a href="#contact">تواصل معنا</a></div>
+    <a class="btn" href="https://wa.me/966559141069">احجز معاينة</a>
+  </div>
+</nav>
+
+<header class="band hero weave" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">في موعدنا، وبجودتنا</div>
+      <h1>تركيب باركيه وديكور بدقة الزوايا القائمة</h1>
+      <p>شركة نسق لتنفيذ أعمال الباركيه وجميع أعمال الديكورات. فريق فني مختص يركّب أرضيات وجدران منزلك أو مكتبك أو مسجدك، من الرياض إلى كل مناطق المملكة.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/966559141069">تواصل عبر واتساب</a>
+        <a class="btn ghost" href="#works">شاهد أعمالنا</a>
+      </div>
+      <ul class="tags"><li>باركيه</li><li>شيبورد</li><li>موكيت</li><li>ورق جدران</li><li>فوم</li><li>ديكور</li></ul>
+    </div>
+    <div class="stage">
+      <svg class="mark" viewBox="0 0 466 466" aria-hidden="true" style="opacity:.07"><use href="#logo"/></svg>
+      <div class="phone">
+        <video id="hero" src="reel-home.mp4" poster="poster-home.jpg" autoplay muted loop playsinline aria-label="ريل: فني نسق يركّب باركيه في منزل راقٍ"></video>
+        <button class="sound" id="snd" aria-label="تشغيل الصوت">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wave" d="M16 9l5 6M21 9l-5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><div><h2>خدماتنا</h2><p>ست خدمات، وفريق مختص لكل خامة.</p></div></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band weave" id="works">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>أعمالنا</h2><p>ريلز ومشاريع من تنفيذ فريق نسق. نضيف كل مشروع جديد هنا أول بأول.</p></div>
+      <div class="arrows"><button id="next" aria-label="العمل التالي">→</button><button id="prev" aria-label="العمل السابق">←</button></div>
+    </div>
+    <div class="works" id="worklist" tabindex="0" aria-label="معرض الأعمال"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><div><h2>كيف نشتغل</h2><p>من أول رسالة حتى تسليم الأرضية جاهزة.</p></div></div>
+    <ol class="steps">
+      <li><h3>تواصل</h3><p>ترسل لنا على واتساب نوع الشغل والمدينة وصور المكان.</p></li>
+      <li><h3>معاينة وقياس</h3><p>نزور الموقع، ونقيس المساحة، ونقترح الخامة والنقشة المناسبة.</p></li>
+      <li><h3>عرض سعر وموعد</h3><p>تستلم عرض السعر وموعد بدء التنفيذ، وموعدنا نلتزم به.</p></li>
+      <li><h3>تنفيذ وتسليم</h3><p>فريقنا يركّب ويشطّب وينظّف، ونسلّمك المكان جاهز.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>جاهزين لمشروعك الجاي</h2>
+      <p>احجز معاينتك الآن، والفريق يتواصل معك.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://wa.me/966559141069"><span><small>واتساب / اتصال</small><strong>055 914 1069</strong></span><em>راسلنا</em></a>
+      <a class="card" href="https://wa.me/966549347088"><span><small>واتساب / اتصال</small><strong>054 934 7088</strong></span><em>راسلنا</em></a>
+      <a class="card" href="mailto:nasqsvc@gmail.com"><span><small>البريد الإلكتروني</small><strong>nasqsvc@gmail.com</strong></span><em>الرياض، السعودية</em></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© نسق — شركة نسق لتنفيذ أعمال الباركيه وجميع أعمال الديكورات</span><span>في موعدنا، وبجودتنا</span></div></footer>
+
+<script>
+{
+  const ICON = {
+    parquet:'<g fill="#F2F2F0"><rect x="6" y="6" width="24" height="6"/><rect x="6" y="15" width="24" height="6"/><rect x="6" y="24" width="24" height="6"/><rect x="34" y="6" width="6" height="24"/><rect x="43" y="6" width="6" height="24"/><rect x="52" y="6" width="6" height="24"/><rect x="6" y="34" width="6" height="24"/><rect x="15" y="34" width="6" height="24"/><rect x="24" y="34" width="6" height="24"/></g><g fill="#FF6B34"><rect x="34" y="34" width="24" height="6"/><rect x="34" y="43" width="24" height="6"/><rect x="34" y="52" width="24" height="6"/></g>',
+    board:'<g fill="none" stroke="#F2F2F0" stroke-width="3"><rect x="8" y="14" width="48" height="36" rx="3"/><path d="M8 26h48M8 38h48M24 14v12M40 26v12M28 38v12"/></g><path d="M8 50h48" stroke="#FF6B34" stroke-width="4"/>',
+    carpet:'<g fill="none" stroke="#F2F2F0" stroke-width="3"><path d="M10 50V22a22 22 0 0 1 44 0v28"/><path d="M22 50V28a10 10 0 0 1 20 0v22"/></g><path d="M6 52h52" stroke="#FF6B34" stroke-width="4"/>',
+    wall:'<g fill="none" stroke="#F2F2F0" stroke-width="3"><rect x="10" y="8" width="44" height="48" rx="2"/><path d="M25 8v48M40 8v48"/><path d="M14 18l6 6-6 6M30 18l6 6-6 6M45 18l6 6-6 6" stroke="#FF6B34"/></g>',
+    foam:'<g fill="none" stroke="#F2F2F0" stroke-width="3"><path d="M8 20h48v28H8z"/><path d="M8 30c8-6 16 6 24 0s16 6 24 0M8 40c8-6 16 6 24 0s16 6 24 0"/></g><path d="M8 48h48" stroke="#FF6B34" stroke-width="4"/>',
+    decor:'<g fill="none" stroke="#F2F2F0" stroke-width="3"><path d="M32 6v10M18 16h28l-6 14H24z"/><path d="M32 30v20M20 56h24"/></g><circle cx="32" cy="24" r="4" fill="#FF6B34"/>'
+  };
+  const SERVICES = [
+    ['parquet','باركيه','خشبي، لامينيت وSPC بنقشات مستقيمة وزوايا قائمة.'],
+    ['board','شيبورد','تجاليد وألواح للجدران والأسقف بتشطيب نظيف.'],
+    ['carpet','موكيت','للمنازل والمكاتب، وفرش المساجد بصفوف مضبوطة.'],
+    ['wall','ورق جدران','قص دقيق وتركيب بدون فواصل ظاهرة.'],
+    ['foam','فوم','ألواح فوم وديكورات جدارية خفيفة.'],
+    ['decor','ديكور','أعمال ديكور داخلي متكاملة حسب ذوقك.']
+  ];
+  document.getElementById('svc').innerHTML = SERVICES.map(([i,t,d]) =>
+    `<article><svg viewBox="0 0 64 64" aria-hidden="true">${ICON[i]}</svg><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+  // add new works here: [video file, poster image, title, place]
+  const WORKS = [
+    ['reel-home.mp4','poster-home.jpg','تركيب باركيه في منزل راقٍ','ريل · نقشة الزوايا القائمة'],
+    ['reel-brand.mp4','poster-brand.jpg','نسق: زوايا قائمة.. ودقة كاملة','ريل تعريفي'],
+    [null,null,'مشروعكم القادم هنا','نضيف صور وفيديوهات المشاريع أول بأول']
+  ];
+  const list = document.getElementById('worklist');
+  list.innerHTML = WORKS.map(([v,p,t,s]) => `<figure class="work" style="margin:0">${v
+    ? `<video src="${v}" poster="${p}" muted loop playsinline preload="metadata" controls aria-label="${t}"></video>`
+    : `<div class="soon"><div><svg viewBox="0 0 466 466" aria-hidden="true"><use href="#logo"/></svg>${s}</div></div>`}
+    <div class="cap"><h3>${t}</h3><span>${v ? s : 'قريبًا'}</span></div></figure>`).join('');
+  const step = () => (list.querySelector('.work')?.offsetWidth || 280) + 18;
+  // RTL: scrolling "next" moves toward negative scrollLeft
+  const go = d => list.scrollBy({left: -d * step(), behavior: 'smooth'});
+  document.getElementById('next').addEventListener('click', () => go(1));
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  list.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); });
+
+  const hero = document.getElementById('hero'), snd = document.getElementById('snd');
+  snd.addEventListener('click', () => {
+    hero.muted = !hero.muted;
+    if (!hero.muted) hero.play().catch(() => {});
+    snd.setAttribute('aria-label', hero.muted ? 'تشغيل الصوت' : 'كتم الصوت');
+    document.getElementById('wave').setAttribute('d', hero.muted ? 'M16 9l5 6M21 9l-5 6' : 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11');
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) hero.removeAttribute('autoplay'), hero.pause();
+}
+</script>
+</body>
+</html>
