@@ -14,3 +14,12 @@
 
 ## النشر
 مربوط بـ Vercel: أي push على `main` يتنشر تلقائيًا.
+
+## نموذج «اطلب عرض سعر» والتتبع
+
+- `#quote` في `index.html`: نموذج عربي RTL (الاسم، الجوال، الحي/المدينة، المساحة، نوع الخدمة، ملاحظة) بتحقق على المتصفح والسيرفر.
+- `api/lead.js`: يتحقق من البيانات، يخزّن الطلب، يرسل إشعار بريد (Resend) إلى `nasqsvc@gmail.com`، ويرجع رابط واتساب.
+- `api/wa.js`: كل زر واتساب في الموقع يمر من هنا — يعدّ الضغطة ثم يحوّل إلى `wa.me` برسالة عربية جاهزة.
+- `api/_store.js`: التخزين في فرع `data` من مستودع `nasqsaco-spec/nasq-dashboard` (ملف لكل يوم).
+
+متغيرات البيئة على Vercel: `LEADS_REPO`, `LEADS_BRANCH=data`, `LEADS_GITHUB_TOKEN`, `RESEND_API_KEY`, `LEAD_EMAIL`, `LEAD_FROM`, `WA_NUMBER`.
