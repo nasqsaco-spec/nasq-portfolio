@@ -1,7 +1,8 @@
 'use strict';
 // Durable lead / click store backed by a private GitHub repository.
 // One JSON array per day per kind: leads/YYYY-MM-DD.json, clicks/YYYY-MM-DD.json
-// Writes are read-modify-write with retry on sha conflicts; volume is low.
+// Writes are read-modify-write with the file's sha and retry on conflicts;
+// volume is low, so this stays simple and needs no database.
 
 const GH = 'https://api.github.com';
 const TZ = 'Asia/Riyadh';
@@ -28,14 +29,12 @@ function ghHeaders(extra) {
 }
 
 function dayKey(d) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
+  return new Intl.DateTimeFormat('en-CA', {
     timeZone: TZ,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
   }).format(d || new Date());
-  // en-CA gives YYYY-MM-DD
-  return parts;
 }
 
 function stamp(d) {
@@ -46,7 +45,7 @@ function stamp(d) {
       timeZone: TZ,
       dateStyle: 'full',
       timeStyle: 'short',
-    }).format(dt) + ' (الرياض)',
+    }).format(dt),
   };
 }
 
@@ -55,36 +54,37 @@ function newId(prefix) {
   return (prefix || 'x') + '_' + Date.now().toString(36) + rnd;
 }
 
+// returns { arr, sha } — sha is null when the file does not exist yet
 async function getFile(path) {
   const { repo, branch } = cfg();
-  const url =
-    GH + '/repos/' + repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch);
-  const res = await fetch(url, { headers: ghHeaders({ Accept: 'application/vnd.github.raw' }) });
-  if (res.status === 404) return null;
+  const url = GH + '/repos/' + repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch);
+  const res = await fetch(url, { headers: ghHeaders() });
+  if (res.status === 404) return { arr: [], sha: null };
   if (!res.ok) throw new Error('store read failed ' + res.status);
-  const text = await res.text();
-  let data = [];
+  const j = await res.json();
+  let arr = [];
   try {
-    data = JSON.parse(text);
+    arr = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8'));
   } catch (e) {
-    data = [];
+    arr = [];
   }
-  return Array.isArray(data) ? data : [];
+  return { arr: Array.isArray(arr) ? arr : [], sha: j.sha || null };
 }
 
-async function putFile(path, arr, message, exists) {
+async function putFile(path, arr, message, sha) {
   const { repo, branch } = cfg();
   const body = {
     message: message,
     branch: branch,
     content: Buffer.from(JSON.stringify(arr, null, 1), 'utf8').toString('base64'),
   };
+  if (sha) body.sha = sha;
   const res = await fetch(GH + '/repos/' + repo + '/contents/' + path, {
     method: 'PUT',
     headers: ghHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify(body),
   });
-  if (res.status === 409 || res.status === 422) return false; // sha race, retry
+  if (res.status === 409 || res.status === 422) return false; // sha race: re-read and retry
   if (!res.ok) {
     const t = await res.text();
     throw new Error('store write failed ' + res.status + ' ' + t.slice(0, 160));
@@ -92,25 +92,14 @@ async function putFile(path, arr, message, exists) {
   return true;
 }
 
-function existsAt(path) {
-  const { repo, branch } = cfg();
-  return fetch(
-    GH + '/repos/' + repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch),
-    { headers: ghHeaders(), method: 'GET' }
-  )
-    .then((r) => r.ok)
-    .catch(() => false);
-}
-
 async function append(dir, record) {
-  const day = dayKey();
-  const path = dir + '/' + day + '.json';
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const current = (await getFile(path)) || [];
-    current.push(record);
-    const ok = await putFile(path, current, 'log ' + dir + ' ' + record.id, current.length > 1);
+  const path = dir + '/' + dayKey() + '.json';
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const current = await getFile(path);
+    current.arr.push(record);
+    const ok = await putFile(path, current.arr, 'log ' + dir + ' ' + record.id, current.sha);
     if (ok) return true;
-    await new Promise((r) => setTimeout(r, 180 * (attempt + 1)));
+    await new Promise(function (r) { setTimeout(r, 200 * (attempt + 1)); });
   }
   throw new Error('store append gave up after retries');
 }
@@ -124,35 +113,30 @@ async function readAll(dir) {
   if (!res.ok) throw new Error('store list failed ' + res.status);
   const tree = await res.json();
   const files = (tree.tree || [])
-    .filter((f) => f.type === 'blob' && f.path.indexOf(dir + '/') === 0 && /\.json$/.test(f.path))
-    .map((f) => f.path)
+    .filter(function (f) {
+      return f.type === 'blob' && f.path.indexOf(dir + '/') === 0 && /\.json$/.test(f.path);
+    })
+    .map(function (f) { return f.path; })
     .sort()
     .reverse()
-    .slice(0, 90);
+    .slice(0, 120);
 
   const out = [];
   const chunk = 8;
   for (let i = 0; i < files.length; i += chunk) {
-    const batch = files.slice(i, i + chunk);
     const results = await Promise.all(
-      batch.map(async (p) => {
+      files.slice(i, i + chunk).map(async function (p) {
         try {
-          const url =
-            GH + '/repos/' + repo + '/contents/' + p + '?ref=' + encodeURIComponent(branch);
-          const r = await fetch(url, {
-            headers: ghHeaders({ Accept: 'application/vnd.github.raw' }),
-          });
-          if (!r.ok) return [];
-          const j = JSON.parse(await r.text());
-          return Array.isArray(j) ? j : [];
+          const got = await getFile(p);
+          return got.arr;
         } catch (e) {
           return [];
         }
       })
     );
-    results.forEach((r) => out.push.apply(out, r));
+    results.forEach(function (r) { out.push.apply(out, r); });
   }
-  out.sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || '')));
+  out.sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
   return out;
 }
 
