@@ -151,6 +151,50 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 @media(max-width:700px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.svc{grid-template-columns:minmax(0,1fr)}.wa-float{width:54px;height:54px;left:14px;top:auto;bottom:18px;transform:none}.wa-float:hover{transform:scale(1.06)}.wa-float .wa-tip{display:none}}
 @media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beat{opacity:1;transform:none;transition:none}.wa-float{animation:none}}
+/* ---------- quote form (اطلب عرض سعر) ---------- */
+.quote{background:linear-gradient(180deg,#141414 0%,#0c0c0c 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.quote h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+.quote .lede{color:var(--mute);margin:16px 0 0;max-width:30em;font-size:17px}
+.q-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.q-points li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#d8d7d3;line-height:1.5}
+.q-points svg{flex:0 0 auto;margin-top:3px;stroke:var(--or);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.q-card{background:#0c0c0c;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3.4vw,34px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.qf{display:grid;gap:16px}
+.qf[hidden]{display:none}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:7px;min-width:0}
+.f label{font:600 14px/1.35 'Alexandria',sans-serif;color:#e9e8e4}
+.f label .opt{color:var(--mute);font-weight:500;font-size:12.5px}
+.f input,.f textarea{width:100%;min-height:52px;padding:14px 16px;border-radius:14px;border:1.5px solid #2c2c2c;background:#111;color:var(--ink);font:500 16px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.f textarea{min-height:96px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#6d6c69}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--or);background:#151515;box-shadow:0 0 0 4px rgba(255,107,52,.12)}
+.f input[dir=ltr]{text-align:right}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 10px;border:1.5px solid #2c2c2c;border-radius:14px;background:#111;color:var(--mute);font:600 15px 'Alexandria',sans-serif;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.chip:hover{border-color:#3d3d3d;color:#dedcd7}
+.chip input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;margin:0;opacity:0;cursor:pointer;border:0}
+.chip.on{border-color:var(--or);background:rgba(255,107,52,.1);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,107,52,.35)}
+.chip:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.f.bad input,.f.bad textarea{border-color:#e5484d;background:#180f0f}
+.err{display:none;color:#ff8f8f;font-size:13px;line-height:1.45}
+.f.bad .err{display:block}
+.qf .btn{width:100%;justify-content:center;min-height:54px;font-size:17px;margin-top:2px}
+.qf .btn[disabled]{opacity:.6;cursor:progress}
+.q-note{color:var(--mute);font-size:12.5px;text-align:center;margin:0;line-height:1.6}
+.q-err{display:none;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.42);color:#ffb4b4;border-radius:14px;padding:12px 14px;font-size:14px}
+.q-err.on{display:block}
+.q-ok{display:grid;gap:10px;place-items:center;text-align:center;padding:22px 4px}
+.q-ok[hidden]{display:none}
+.q-ok>svg{width:56px;height:56px;stroke:var(--wa);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.q-ok h3{font:800 24px/1.25 'Alexandria',sans-serif}
+.q-ok p{color:var(--mute);margin:0;font-size:15px}
+.q-ok a{color:var(--or);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,107,52,.4);padding-bottom:2px}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -173,8 +217,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <svg width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>
       <span><b>نَسَق</b><small>NASQ</small></span>
     </a>
-    <div class="links"><a href="#story">قصتنا</a><a href="#services">خدماتنا</a><a href="#works">أعمالنا</a><a href="#how">طريقة العمل</a><a href="#contact">تواصل معنا</a></div>
-    <a class="btn" href="https://wa.me/966559141069">احجز معاينة</a>
+    <div class="links"><a href="#story">قصتنا</a><a href="#services">خدماتنا</a><a href="#works">أعمالنا</a><a href="#how">طريقة العمل</a><a href="#quote">اطلب عرض سعر</a><a href="#contact">تواصل معنا</a></div>
+    <a class="btn" href="/api/wa?src=nav">احجز معاينة</a>
   </div>
 </nav>
 
@@ -185,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <h1>تركيب باركيه وديكور بدقة الزوايا القائمة</h1>
       <p>شركة نسق لتنفيذ أعمال الباركيه وجميع أعمال الديكورات. فريق فني مختص يركّب أرضيات وجدران منزلك أو مكتبك أو مسجدك، من الرياض إلى كل مناطق المملكة.</p>
       <div class="cta">
-        <a class="btn" href="https://wa.me/966559141069">تواصل عبر واتساب</a>
+        <a class="btn" href="/api/wa?src=hero">تواصل عبر واتساب</a>
         <a class="btn ghost" href="#works">شاهد أعمالنا</a>
       </div>
       <ul class="tags"><li>باركيه</li><li>شيبورد</li><li>موكيت</li><li>ورق جدران</li><li>فوم</li><li>ديكور</li></ul>
@@ -279,6 +323,77 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
+
+<section class="band quote" id="quote">
+  <div class="wrap">
+    <div class="q-left">
+      <div class="kicker">اطلب عرض سعر</div>
+      <h2>عرض سعر واضح<br>وموعد معاينة محدد</h2>
+      <p class="lede">املأ البيانات ويوصلك عرض السعر على واتساب، ونحدد معاك موعد المعاينة والقياس.</p>
+      <ul class="q-points">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>معاينة وقياس مجاني داخل الرياض</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>عرض سعر مكتوب بالخامة والمساحة قبل البدء</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>فريق مختص لكل خامة: باركيه، موكيت، ورق جدران، ديكور</span></li>
+      </ul>
+    </div>
+    <div class="q-card">
+      <form class="qf" id="quoteForm" novalidate>
+        <div class="q-err" id="qErr" role="alert"></div>
+        <div class="hp" aria-hidden="true">
+          <label for="q-company">Company</label>
+          <input id="q-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="row2">
+          <div class="f" id="f-name">
+            <label for="q-name">الاسم</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" placeholder="الاسم الكامل" maxlength="80" required>
+            <span class="err" id="e-name">اكتب اسمك من فضلك</span>
+          </div>
+          <div class="f" id="f-phone">
+            <label for="q-phone">رقم الجوال</label>
+            <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05X XXX XXXX" maxlength="20" required>
+            <span class="err" id="e-phone">اكتب رقم جوال صحيح، مثال 0559141069</span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="f" id="f-city">
+            <label for="q-city">الحي / المدينة</label>
+            <input id="q-city" name="city" type="text" placeholder="مثال: حي الملقا، الرياض" maxlength="80" required>
+            <span class="err" id="e-city">اكتب الحي والمدينة</span>
+          </div>
+          <div class="f" id="f-area">
+            <label for="q-area">المساحة أو الحجم</label>
+            <input id="q-area" name="area" type="text" placeholder="مثال: 120 م² أو 3 غرف" maxlength="60" required>
+            <span class="err" id="e-area">اكتب المساحة أو الحجم التقريبي</span>
+          </div>
+        </div>
+        <div class="f" id="f-service">
+          <label>نوع الخدمة</label>
+          <div class="chips" id="qChips" role="radiogroup" aria-label="نوع الخدمة">
+            <label class="chip"><input type="radio" name="service" value="باركيه"><span>باركيه</span></label>
+            <label class="chip"><input type="radio" name="service" value="موكيت"><span>موكيت</span></label>
+            <label class="chip"><input type="radio" name="service" value="ورق جدران"><span>ورق جدران</span></label>
+            <label class="chip"><input type="radio" name="service" value="ديكور"><span>ديكور</span></label>
+          </div>
+          <span class="err" id="e-service">اختر نوع الخدمة</span>
+        </div>
+        <div class="f" id="f-note">
+          <label for="q-note">ملاحظة <span class="opt">(اختياري)</span></label>
+          <textarea id="q-note" name="note" placeholder="نوع الخشب، الدور، وأي موعد يناسبك للمعاينة" maxlength="600"></textarea>
+        </div>
+        <button class="btn" type="submit" id="qSend">أرسل الطلب على واتساب</button>
+        <p class="q-note">بالضغط على الإرسال يوصل طلبك لفريق نسق، وتفتح محادثة واتساب بالبيانات جاهزة.</p>
+      </form>
+      <div class="q-ok" id="qOk" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <h3>وصلنا طلبك</h3>
+        <p>جاري تحويلك إلى واتساب لإكمال المحادثة مع فريق نسق...</p>
+        <p><a id="qOkLink" href="/api/wa?src=form">اضغط هنا لو ما فتح واتساب</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
@@ -286,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <p>احجز معاينتك الآن، والفريق يتواصل معك.</p>
     </div>
     <div class="cards">
-      <a class="card" href="https://wa.me/966559141069"><span><small>واتساب / اتصال</small><strong>055 914 1069</strong></span><em>راسلنا</em></a>
+      <a class="card" href="/api/wa?src=contact"><span><small>واتساب / اتصال</small><strong>055 914 1069</strong></span><em>راسلنا</em></a>
       <a class="card" href="mailto:nasqsvc@gmail.com"><span><small>البريد الإلكتروني</small><strong>nasqsvc@gmail.com</strong></span><em>الرياض، السعودية</em></a>
     </div>
   </div>
@@ -304,7 +419,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.96.24 2.65.51.72.28 1.32.65 1.92 1.25.6.6.97 1.2 1.25 1.92.27.69.46 1.48.51 2.65.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.96-.51 2.65a5.3 5.3 0 0 1-1.25 1.92 5.3 5.3 0 0 1-1.92 1.25c-.69.27-1.48.46-2.65.51-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.96-.24-2.65-.51a5.3 5.3 0 0 1-1.92-1.25 5.3 5.3 0 0 1-1.25-1.92c-.27-.69-.46-1.48-.51-2.65C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.96.51-2.65.28-.72.65-1.32 1.25-1.92.6-.6 1.2-.97 1.92-1.25.69-.27 1.48-.46 2.65-.51C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.73-.34.34-.55.67-.73 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.59-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.73 1.13.34.34.67.55 1.13.73.35.14.87.3 1.83.34 1.23.06 1.59.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.73.34-.34.55-.67.73-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.59.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.5 3.5 0 0 0-.73-1.13 3.5 3.5 0 0 0-1.13-.73c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.59-.07-4.73-.07zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zm5.13-2.2a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>
         إنستجرام
       </a>
-      <a class="wa" href="https://wa.me/966559141069" target="_blank" rel="noopener" aria-label="واتساب نسق">
+      <a class="wa" href="/api/wa?src=footer" target="_blank" rel="noopener" aria-label="واتساب نسق">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
         واتساب
       </a>
@@ -313,7 +428,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/966559141069" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب 0559141069">
+<a class="wa-float" href="/api/wa?src=float" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب 0559141069">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
   <span class="wa-tip">راسلنا على واتساب</span>
 </a>
@@ -449,6 +564,122 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   });
   if (reduce) hero.removeAttribute('autoplay'), hero.pause();
 }
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('quoteForm');
+  if (!form) return;
+  var btn = document.getElementById('qSend');
+  var errBox = document.getElementById('qErr');
+  var phone = document.getElementById('q-phone');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#qChips .chip'));
+  var fields = ['f-name', 'f-phone', 'f-city', 'f-area', 'f-service'];
+
+  function syncChips() {
+    chips.forEach(function (c) {
+      var i = c.querySelector('input');
+      c.classList.toggle('on', !!(i && i.checked));
+    });
+  }
+  chips.forEach(function (c) {
+    var i = c.querySelector('input');
+    if (i) i.addEventListener('change', syncChips);
+  });
+  syncChips();
+
+  phone.addEventListener('input', function () {
+    var v = phone.value.replace(/[^\d+]/g, '').slice(0, 16);
+    if (v !== phone.value) phone.value = v;
+  });
+
+  function setBad(id, isBad) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('bad', !!isBad);
+  }
+  function goodPhone(v) {
+    var d = String(v || '').replace(/[^\d]/g, '');
+    if (d.indexOf('00966') === 0) d = d.slice(5);
+    else if (d.indexOf('966') === 0) d = d.slice(3);
+    if (/^0?5\d{8}$/.test(d)) return true;
+    return /^\d{8,15}$/.test(d);
+  }
+  function value(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+  function validate() {
+    var ok = true;
+    var svc = form.querySelector('input[name=service]:checked');
+    var checks = [
+      ['f-name', value('q-name').length >= 2],
+      ['f-phone', goodPhone(phone.value)],
+      ['f-city', value('q-city').length >= 2],
+      ['f-area', value('q-area').length >= 1],
+      ['f-service', !!svc]
+    ];
+    checks.forEach(function (c) {
+      setBad(c[0], !c[1]);
+      if (!c[1]) ok = false;
+    });
+    return ok;
+  }
+
+  fields.forEach(function (id) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    box.addEventListener('change', function () { box.classList.remove('bad'); });
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    errBox.classList.remove('on');
+    errBox.textContent = '';
+    if (!validate()) {
+      var firstBad = form.querySelector('.f.bad input, .f.bad textarea');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    var svc = form.querySelector('input[name=service]:checked');
+    var payload = {
+      name: value('q-name'),
+      phone: phone.value,
+      city: value('q-city'),
+      area: value('q-area'),
+      service: svc ? svc.value : '',
+      note: value('q-note'),
+      company: value('q-company'),
+      page: location.pathname + location.hash,
+      src: 'form'
+    };
+    btn.disabled = true;
+    btn.textContent = 'جاري الإرسال...';
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (out) {
+        if (out.status >= 300 || !out.j || !out.j.ok) {
+          throw new Error((out.j && out.j.error) || 'تعذر إرسال الطلب');
+        }
+        var link = document.getElementById('qOkLink');
+        if (link) link.href = out.j.wa_url;
+        form.hidden = true;
+        var ok = document.getElementById('qOk');
+        if (ok) ok.hidden = false;
+        window.setTimeout(function () { location.href = out.j.wa_url; }, 1000);
+      })
+      .catch(function (e) {
+        errBox.textContent = 'ما قدرنا نرسل الطلب: ' + (e && e.message ? e.message : '') + ' — جرّب مرة ثانية أو راسلنا على واتساب.';
+        errBox.classList.add('on');
+        btn.disabled = false;
+        btn.textContent = 'أرسل الطلب على واتساب';
+      });
+  });
+})();
 </script>
 </body>
 </html>
